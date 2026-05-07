@@ -12,6 +12,7 @@ Route::get('/user', function (Request $request) {
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\EkskulController;
 use App\Http\Controllers\Api\PendaftaranController;
+use App\Http\Middleware\RoleBasedAccess;
 
 // PUBLIC
 Route::post('/register', [AuthController::class, 'register']);
@@ -24,6 +25,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::apiResource('ekskul', EkskulController::class);
 
-   Route::apiResource('pendaftarans', PendaftaranController::class);
+    Route::middleware([RoleBasedAccess::class])->apiResource('pendaftarans', PendaftaranController::class);
 });
 
